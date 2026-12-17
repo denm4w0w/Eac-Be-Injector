@@ -1,4 +1,4 @@
-name: Build DullUser
+name: Build Injector
 
 on:
   workflow_dispatch:
@@ -17,4 +17,4 @@ jobs:
         uses: microsoft/setup-msbuild@v3
 
       - name: Build Release x64
-        run: msbuild DullUser.sln /m /p:Configuration=Release /p:Platform=x64
+        run: msbuild Injector.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
