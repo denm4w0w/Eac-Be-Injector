@@ -16,5 +16,12 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v3
 
+      - name: Install ATL component
+        shell: pwsh
+        run: |
+          $vsInstaller = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vs_installer.exe"
+          $vsPath = "C:\Program Files\Microsoft Visual Studio\18\Enterprise"
+          & $vsInstaller modify --installPath $vsPath --add Microsoft.VisualStudio.Component.VC.ATL --passive --wait --norestart
+
       - name: Build Release x64
         run: msbuild Injector.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
