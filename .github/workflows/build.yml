@@ -40,3 +40,11 @@ jobs:
 
       - name: Build Release x64
         run: msbuild Injector.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+
+      - name: Upload Loader.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Loader-Release-x64
+          path: |
+            x64\Release\Loader.exe
+            x64\Release\Loader.pdb
